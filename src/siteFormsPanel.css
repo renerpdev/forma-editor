@@ -1,0 +1,28 @@
+.forms-navigation { display: flex; gap: 20px; border-bottom: 1px solid var(--account-line); margin-bottom: 26px; }
+.forms-navigation a {
+  display: inline-flex; align-items: center; min-height: 37px; padding: 0 2px 8px;
+  border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: .875rem;
+}
+.forms-navigation a[aria-current=page] { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+.forms-navigation a:hover { color: var(--ink); }
+:where(:root[data-keyboard-focus]) .forms-navigation a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.forms-configuration form + form { border-top: 1px solid var(--account-line); margin-top: 28px; padding-top: 25px; }
+.forms-configuration .integration-fields { gap: 18px; }
+.forms-setting-row {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: 16px; align-items: center;
+}
+.forms-setting-row .account-field { min-width: 0; max-width: none; }
+.forms-setting-row > p { margin: 0; color: var(--muted); font-size: .765rem; line-height: 1.5; overflow-wrap: anywhere; }
+.forms-setting-row a { color: var(--accent-text); }
+.forms-switch-value { display: inline-grid; flex: none; }
+.forms-switch-value > * { grid-area: 1 / 1; }
+.forms-switch-value .forma-switch[data-unresolved]::after { display: none; }
+.forms-switch-value > [aria-hidden] { border-radius: 10px; pointer-events: none; }
+.forms-notification-value { position: relative; }
+.forms-notification-value :is(input, textarea) { display: block; width: 100%; }
+.forms-notification-value :is(input, textarea):disabled { cursor: default; resize: none; }
+.forms-notification-skeleton { position: absolute; inset-block-start: 11px; inset-inline-start: 9px; pointer-events: none; }
+.forms-configuration form > .account-success, .forms-configuration form > .form-error { margin-top: 12px; }
+.forms-configuration > .integration-feedback { margin-bottom: 14px; }
+@container (max-width: 40rem) { .forms-setting-row { grid-template-columns: minmax(0, 1fr); gap: 5px; } }
+@media (pointer: coarse) { .forms-navigation a { min-height: 42px; } .forms-setting-row textarea { font-size: 1rem; } }

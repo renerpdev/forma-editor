@@ -1,0 +1,115 @@
+.account-profile {
+  container: account-profile / inline-size;
+  width: 100%;
+  max-width: 910px;
+  min-width: 0;
+  padding-bottom: 12px;
+}
+.account-profile .profile-page-heading { margin: 0 0 20px; }
+.account-profile .profile-section,
+.account-profile > .account-settings-panel {
+  margin: 0;
+  padding: 27px 0 29px;
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--account-line);
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.profile-page-heading + .profile-section { padding-top: 4px; border-top: 0; }
+.profile-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.profile-section > h2, .profile-section-heading h2, .account-profile .account-panel-heading h2 {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 640;
+  line-height: 1.35;
+}
+.account-profile .button { min-height: 31px; }
+.profile-section-heading > .button { flex-shrink: 0; min-width: 62px; }
+.profile-avatar-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; }
+.account-profile .profile-avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  font-size: .87rem;
+}
+.profile-upload { display: grid; justify-items: start; gap: 6px; min-width: 0; }
+.profile-help {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+.profile-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(155px, 1fr);
+  align-items: end;
+  gap: 15px;
+  margin-top: 18px;
+}
+.profile-fields .field { gap: 6px; min-width: 0; }
+.profile-fields .field-label, .account-profile .account-panel-body form label { color: var(--ink); font-size: .8125rem; }
+.profile-fields input, .account-profile .account-panel-body form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 33px;
+  padding: 5px 9px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--account-field);
+  color: var(--ink);
+  font-size: .8125rem;
+  line-height: 1.3;
+}
+.profile-fields input[aria-invalid=true] { border-color: var(--danger); }
+.profile-username { grid-column: 1 / 3; }
+.profile-section > .form-error, .profile-section > .account-success { margin-top: 9px; }
+.profile-details { margin: 14px 0 0; padding: 0; border-top: 1px solid var(--account-line); }
+.profile-details > div {
+  display: grid;
+  grid-template-columns: minmax(148px, 25%) minmax(0, 1fr);
+  gap: 9px 16px;
+  padding: 8px 3px;
+  border-bottom: 1px solid var(--account-line);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+.profile-details dt { font-weight: 540; }
+.profile-details dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.profile-load-error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 15px; }
+.account-profile > .account-loading { margin: 0 0 14px; }
+.account-profile > .account-settings-panel .account-panel-heading { min-height: auto; padding: 0; border: 0; }
+.account-profile > .account-settings-panel .account-panel-body { display: grid; justify-items: start; gap: 10px; padding: 14px 0 0; }
+.account-profile .account-panel-body .member-line {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  width: min(100%, 605px); padding: 7px 3px; border-bottom: 1px solid var(--account-line); font-size: .8125rem;
+}
+.account-profile .account-panel-body .member-line small { color: var(--muted); }
+.account-profile .account-panel-body form { display: grid; width: min(100%, 390px); justify-items: start; gap: 9px; }
+.account-profile .account-panel-body form label { display: grid; width: 100%; gap: 5px; }
+
+@container account-profile (max-width: 690px) {
+  .profile-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 14px; }
+  .profile-name-help, .profile-username-help { grid-column: 1 / -1; max-width: none; }
+  .profile-name-help { margin: -4px 0 3px; }
+  .profile-username-help { margin-top: -4px; }
+}
+@container account-profile (max-width: 430px) {
+  .account-profile .profile-section, .account-profile > .account-settings-panel { padding-block: 21px; }
+  .profile-fields { grid-template-columns: minmax(0, 1fr); }
+  .profile-name-help, .profile-username, .profile-username-help { grid-column: 1; }
+  .profile-fields input, .account-profile .account-panel-body form input { min-height: 39px; font-size: 1rem; }
+  .account-profile .button { min-height: 36px; }
+  .profile-details > div { grid-template-columns: minmax(94px, .85fr) minmax(0, 1.25fr); gap: 8px; padding-inline: 0; }
+}

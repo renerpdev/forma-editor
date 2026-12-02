@@ -1,0 +1,45 @@
+.forma-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--account-background, #202126);
+  color: var(--ink, #f1f4fa);
+  font: 720 1.625rem/1.1 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.forma-loading-inline {
+  position: static;
+  z-index: auto;
+  flex: 1;
+  height: 100%;
+  background: transparent;
+}
+.forma-loading-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -.05em;
+}
+.forma-loading-brand::before {
+  content: '';
+  width: 32px;
+  height: 32px;
+  background: url('./forma-mark.svg') center / contain no-repeat;
+}
+.forma-loading::after {
+  content: '';
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--control-line, #46505d);
+  border-top-color: var(--accent-text, #c4dcff);
+  border-radius: 50%;
+  animation: forma-loading-spin .8s linear infinite;
+}
+@keyframes forma-loading-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .forma-loading::after { animation: none; }
+}

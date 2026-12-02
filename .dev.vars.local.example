@@ -1,0 +1,21 @@
+# Optional backend settings. Leave provider credentials empty for the local smoke.
+# Publishing creates real Vercel projects when a token is configured.
+VERCEL_TOKEN=
+VERCEL_TEAM_ID=
+
+# Optional sign-in providers. Email sign-in uses the local mailbox.
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# GITHUB_CLIENT_ID=
+# GITHUB_CLIENT_SECRET=
+
+# Forma AI backend configuration
+FORMA_AI_MODEL=openai:gpt-6.2-sol
+FORMA_AI_REASONING_EFFORT=medium
+FORMA_AI_API_KEY=
+FORMA_AI_IMAGE_MODEL=openai:gpt-image-2.6-sunburst
+# FORMA_AI_IMAGE_API_KEY=
+
+# Local startup generates and persists the integration encryption key.
+# SITE_INTEGRATIONS_KEY=
+# FORMS_PUBLIC_ORIGIN=

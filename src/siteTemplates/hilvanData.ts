@@ -1,0 +1,167 @@
+import type { Collection } from '../model';
+import { photography } from './landing';
+
+export const art = photography('hilvan', {
+  campana: 'Dos modelos con abrigo azul noche y punto crudo bajo una cubierta de madera',
+  taller: 'Manos de una modista trabajando sobre una pieza de tela azul',
+  costurera: 'Una modista trabaja junto a la ventana en el taller de confección',
+  urdimbre: 'Primer plano de los hilos de una tela clara al pasar por el telar',
+  patron: 'Mesa de corte con patrones de papel, tejidos y regla de sastrería',
+  paisaje: 'Colinas verdes entre claros de luz de otoño',
+  algodon: 'Flores de algodón abiertas sobre sus ramas',
+  tienda: 'Interior de la tienda de Cordón con prendas de tonos claros',
+  rambla: 'Local costero con piedra clara y prendas de lino',
+  pasaje: 'Tienda de Ciudad Vieja con muebles de madera y paredes de ladrillo',
+  galeria: 'Galería blanca con arcos y un perchero de la colección',
+  jardin: 'Patio acristalado de la tienda con plantas y prendas livianas',
+  plaza: 'Fachada de la tienda con amplios ventanales sobre la plaza',
+  puerto: 'Interior luminoso de estructura industrial clara',
+  mercado: 'Fachada de ladrillo con un toldo de lona clara',
+  costa: 'Tienda blanca de verano con lino y muebles de madera',
+  diario: 'Retrato de campaña con camisa blanca y abrigo crudo',
+  capas: 'Retrato de moda con capas de invierno sobre fondo ámbar',
+  archivo: 'Estilismo de abrigo negro fotografiado en blanco y negro',
+  tejidos: 'Tejidos doblados en tonos crema, caramelo y ocre',
+  lupa: 'Buscar', bolsa: 'Bolsa de compras', envio: 'Paquete', cuidado: 'Prenda', local: 'Ubicación', flecha: 'Siguiente',
+  sobrecamisa: 'Sobrecamisa de cuadros oliva y carbón en modelo de cuerpo entero',
+  'sobrecamisa-plano': 'Sobrecamisa de cuadros oliva extendida, vista frontal',
+  'sobrecamisa-detalle': 'Textura del tejido y botones de la sobrecamisa',
+  'sobrecamisa-espalda': 'Vista posterior de la sobrecamisa de cuadros',
+  'sobrecamisa-frente': 'Caída de la sobrecamisa abierta sobre una camiseta',
+  'sobrecamisa-puno': 'Detalle del puño y del bolsillo de la sobrecamisa',
+  'sobrecamisa-azul': 'La misma sobrecamisa en cuadros azul marino y pizarra',
+  jersey: 'Jersey de lana cruda y cuello redondo extendido sobre fondo marfil',
+  'jersey-plano': 'Jersey de lana cruda extendido sobre fondo neutro',
+  jean: 'Jean recto de denim índigo fotografiado de frente sobre fondo gris',
+  'jean-plano': 'Jean índigo extendido para apreciar su corte recto',
+  pantalon: 'Pantalón grafito de pinzas y cintura alta',
+  camisa: 'Camisa Oxford de algodón celeste',
+  gabardina: 'Gabardina camel con cinturón sobre prendas claras',
+  camiseta: 'Remera de algodón blanco de corte relajado',
+  bolso: 'Bolso de cuero chocolate sobre fondo marfil',
+  bufanda: 'Bufanda tejida en lana granate',
+});
+
+const products = [
+  { slug: 'sobrecamisa-sierra', title: 'Sobrecamisa Sierra', category: 'Abrigos', price: 5490, previous: 6490, sizes: 'XS, S, M, L, XL', colors: 'Oliva, Azul marino', stock: 12, photo: art.sobrecamisa,
+    detail: 'Entre camisa y abrigo. La sarga de cuadros tiene cuerpo suficiente para llevarla abierta sobre un buzo o cerrada sobre una remera.', material: 'Mezcla de lana y algodón. Ventilar después de usar y limpiar en seco.',
+    photos: [art['sobrecamisa-plano'], art['sobrecamisa-frente'], art['sobrecamisa-detalle'], art['sobrecamisa-puno'], art['sobrecamisa-espalda']], alternate: art['sobrecamisa-azul'] },
+  { slug: 'jean-rio', title: 'Jean recto Río', category: 'Denim', price: 3990, previous: 0, sizes: '36, 38, 40, 42, 44', colors: 'Índigo', stock: 18, photo: art.jean,
+    detail: 'Tiro medio, pierna recta y un azul profundo que cambia con el uso. Un denim de cinco bolsillos para todos los días.', material: 'Denim de algodón. Lavar del revés con agua fría.', photos: [art['jean-plano']] },
+  { slug: 'remera-base', title: 'Remera Base', category: 'Remeras', price: 1590, previous: 0, sizes: 'XS, S, M, L, XL', colors: 'Blanco', stock: 24, photo: art.camiseta,
+    detail: 'Algodón de buen peso, hombro suelto y un cuello que mantiene la forma. La primera capa de la colección.', material: 'Algodón peinado. Lavar a 30 °C.' },
+  { slug: 'pantalon-trazo', title: 'Pantalón Trazo', category: 'Pantalones', price: 4290, previous: 4990, sizes: '36, 38, 40, 42', colors: 'Grafito', stock: 10, photo: art.pantalon,
+    detail: 'Dos pinzas dibujan una pierna amplia de caída limpia. La cintura alta funciona con camisa o con una remera corta.', material: 'Sarga de algodón. Plancha media por el revés.' },
+  { slug: 'jersey-nube', title: 'Jersey Nube', category: 'Punto', price: 3590, previous: 0, sizes: 'XS, S, M, L', colors: 'Crudo', stock: 8, photo: art.jersey,
+    detail: 'Punto suave de cuello redondo, puños anchos y un largo pensado para llevar por fuera del pantalón.', material: 'Lana y algodón. Lavar a mano y secar sobre una superficie plana.', photos: [art['jersey-plano']] },
+  { slug: 'camisa-orilla', title: 'Camisa Oxford Orilla', category: 'Camisas', price: 3290, previous: 0, sizes: 'S, M, L, XL', colors: 'Celeste', stock: 16, photo: art.camisa,
+    detail: 'Una Oxford con textura visible, cuello clásico y ruedo curvo. Suficientemente relajada para usarla abierta.', material: 'Tejido Oxford de algodón. Secar a la sombra.' },
+  { slug: 'gabardina-sur', title: 'Gabardina Sur', category: 'Abrigos', price: 7490, previous: 0, sizes: 'XS, S, M, L', colors: 'Camel', stock: 6, photo: art.gabardina,
+    detail: 'Gabardina larga con cinturón del mismo tejido y espacio para superponer capas de punto.', material: 'Gabardina de algodón con forro liviano. Limpieza profesional.' },
+  { slug: 'bolso-patio', title: 'Bolso Patio', category: 'Accesorios', price: 4690, previous: 0, sizes: 'Único', colors: 'Chocolate', stock: 5, photo: art.bolso,
+    detail: 'Un bolso de líneas simples con asas largas y volumen para los objetos de todos los días.', material: 'Cuero vacuno. Limpiar con un paño suave y seco.' },
+  { slug: 'bufanda-bruma', title: 'Bufanda Bruma', category: 'Accesorios', price: 1890, previous: 2290, sizes: 'Único', colors: 'Granate', stock: 14, photo: art.bufanda,
+    detail: 'Una bufanda larga, de punto mullido y color granate. Da dos vueltas al cuello sin sumar peso.', material: 'Lana. Lavar a mano con agua fría.' },
+];
+
+export const productCollection: Collection = {
+  id: 'hilvan-products', name: 'Productos',
+  fields: [
+    { key: 'title', name: 'Nombre del producto', type: 'text', required: true },
+    { key: 'category', name: 'Categoría', type: 'text', required: true },
+    { key: 'price', name: 'Precio (UYU)', type: 'number', required: true },
+    { key: 'previous', name: 'Precio anterior (UYU)', type: 'number' },
+    { key: 'stock', name: 'Unidades disponibles', type: 'number', required: true },
+    { key: 'sizes', name: 'Talles separados por coma', type: 'text', required: true },
+    { key: 'colors', name: 'Colores separados por coma', type: 'text', required: true },
+    { key: 'description', name: 'Descripción', type: 'longtext' }, { key: 'material', name: 'Composición y cuidados', type: 'longtext' },
+    { key: 'image', name: 'Foto principal', type: 'image', required: true }, { key: 'alt', name: 'Descripción de la foto principal', type: 'text' },
+    ...Array.from({ length: 5 }, (_, i) => ({ key: 'view' + (i + 1), name: 'Vista adicional ' + (i + 1), type: 'image' as const })),
+    { key: 'alternate', name: 'Foto del segundo color', type: 'image' },
+  ],
+  entries: products.map(p => ({
+    id: p.slug, slug: p.slug, values: {
+      title: p.title, category: p.category, price: String(p.price), previous: p.previous ? String(p.previous) : '', stock: String(p.stock),
+      sizes: p.sizes, colors: p.colors, description: p.detail, material: p.material, image: p.photo.src, alt: p.photo.alt,
+      ...Object.fromEntries((p.photos ?? []).map((photo, i) => ['view' + (i + 1), photo.src])), alternate: p.alternate?.src ?? '',
+    },
+  })),
+};
+
+const stories = [
+  { slug: 'vestir-el-invierno', title: 'Cómo vestir el invierno en crudo', section: 'Estilo', pic: art.diario, inset: art.gabardina, second: art.jersey,
+    intro: 'Blancos rotos, lana natural y una camisa abierta. Tres formas de armar un conjunto que se siente liviano incluso cuando baja la temperatura.',
+    paragraph: 'Empezamos por una textura mate cerca de la piel. Una remera de algodón o una camisa Oxford dejan que el tejido del abrigo se lleve la atención. Al superponer tonos cercanos, las costuras, los cuellos y la caída de cada capa se vuelven más visibles.',
+    subhead: 'Dos tonos, tres texturas', ending: 'Al probártelo, mové los brazos y sentate. Si la camisa tira o el abrigo pierde su caída, cambiá el grosor de la capa intermedia. La proporción se encuentra mejor frente al espejo que en la percha.' },
+  { slug: 'del-hilo-a-la-prenda', title: 'Del hilo a la prenda', section: 'Materiales', pic: art.algodon, inset: art.taller, second: art.urdimbre,
+    intro: 'Antes del primer corte hay una conversación sobre tacto, peso y uso. Así elegimos las fibras de la temporada.',
+    paragraph: 'Ponemos los retazos de tela sobre una mesa junto a la ventana. A la luz del día se aprecia la torsión del hilo, el peso y el modo en que cada muestra recupera su forma después de arrugarla.',
+    subhead: 'Lo que cuenta una muestra', ending: 'Guardamos cada muestra junto a la ficha del patrón. Al volver a ella meses más tarde podemos comparar cómo envejece cada trama.' },
+  { slug: 'el-arte-de-las-capas', title: 'El arte de las capas', section: 'Cuaderno', pic: art.capas, inset: art.tejidos, second: art.archivo,
+    intro: 'Un abrigo cambia de ritmo según lo que lleves debajo. Entramos al estudio para probar combinaciones cálidas.',
+    paragraph: 'Sobre la mesa conviven tejidos compactos y piezas livianas. Trabajamos con una base fina, sumamos una camisa con estructura y cerramos el conjunto con un abrigo que deja respirar los hombros.',
+    subhead: 'Dejar lugar al movimiento', ending: 'Una manga apenas recogida o un cuello abierto permiten que asome el tono de la primera capa. Es un gesto pequeño que transforma el conjunto.' },
+  { slug: 'cuidar-el-punto', title: 'El cuidado del punto', section: 'Materiales', pic: art.tejidos, inset: art['jersey-plano'], second: art.bufanda,
+    intro: 'Una prenda tejida cambia con las estaciones. Estos son los cuidados que usamos en el taller para acompañar ese cambio.',
+    paragraph: 'Después de usar un jersey lo dejamos respirar sobre una superficie plana. Para guardarlo, plegamos las mangas hacia el centro y evitamos estirar los hombros en una percha.',
+    subhead: 'Antes del próximo invierno', ending: 'Leé la etiqueta de composición antes de lavar. Acomodar la prenda en húmedo y dejarla secar en plano ayuda a que conserve la forma con la que salió del taller.' },
+  { slug: 'la-mesa-de-corte', title: 'Una mañana en la mesa de corte', section: 'Taller', pic: art.costurera, inset: art.patron, second: art.taller,
+    intro: 'Seguimos una camisa desde el patrón de papel hasta su primera prueba en el cuerpo.',
+    paragraph: 'La tela se extiende en capas sobre la mesa. Alineamos el sentido de los hilos y marcamos las piezas con tiza. El margen de una costura puede cambiar por completo la caída de la manga.',
+    subhead: 'La primera prueba', ending: 'El patrón vuelve a la mesa después de cada prueba. Corregimos hombros y puños hasta que el cuerpo encuentra su lugar sin perder libertad de movimiento.' },
+  { slug: 'una-vuelta-por-el-sur', title: 'Una vuelta por el sur', section: 'Cuaderno', pic: art.paisaje, inset: art.rambla, second: art.costa,
+    intro: 'Salimos del estudio para mirar la luz del invierno y armar una paleta para la próxima colección.',
+    paragraph: 'Anotamos colores en una libreta. Verde de pasto húmedo, azul quieto al final de la tarde y el tono de la piedra al sol. Más tarde los ponemos junto a las muestras que esperan en el taller.',
+    subhead: 'Una paleta para llevar', ending: 'Probamos las combinaciones contra el vidrio del local de la rambla. La luz que nos acompañó afuera vuelve a aparecer en el perchero.' },
+];
+
+export const storyCollection: Collection = {
+  id: 'hilvan-stories', name: 'Historias',
+  fields: [
+    { key: 'title', name: 'Título', type: 'text', required: true }, { key: 'section', name: 'Sección', type: 'text' },
+    { key: 'image', name: 'Portada', type: 'image' }, { key: 'alt', name: 'Texto alternativo', type: 'text' }, { key: 'inset', name: 'Foto interior', type: 'image' },
+    { key: 'insetAlt', name: 'Descripción de la foto interior', type: 'text' }, { key: 'second', name: 'Segunda foto interior', type: 'image' }, { key: 'secondAlt', name: 'Descripción de la segunda foto', type: 'text' },
+    { key: 'intro', name: 'Bajada', type: 'longtext' }, { key: 'paragraph', name: 'Primer párrafo', type: 'longtext' },
+    { key: 'subhead', name: 'Subtítulo', type: 'text' }, { key: 'ending', name: 'Segundo párrafo', type: 'longtext' },
+  ],
+  entries: stories.map(s => ({ id: s.slug, slug: s.slug, values: {
+    title: s.title, section: s.section, image: s.pic.src, alt: s.pic.alt, inset: s.inset.src, insetAlt: s.inset.alt, second:s.second.src, secondAlt:s.second.alt,
+    intro: s.intro, paragraph: s.paragraph, subhead: s.subhead, ending: s.ending,
+  } })),
+};
+
+export const reviewCollection: Collection = {
+  id: 'hilvan-reviews', name: 'Reseñas',
+  fields: [
+    { key: 'title', name: 'Título', type: 'text', required: true }, { key: 'author', name: 'Firma', type: 'text' },
+    { key: 'product', name: 'Producto', type: 'reference', collectionId: productCollection.id, required: true },
+    { key: 'rating', name: 'Puntuación del 1 al 5', type: 'number', required: true },
+    { key: 'date', name: 'Fecha', type: 'datetime' }, { key: 'body', name: 'Reseña', type: 'longtext' },
+  ],
+  entries: [
+    ['sierra-capaz', 'sobrecamisa-sierra', 'Justo el abrigo que buscaba', 'Lucía M.', '5', '2026-06-16', 'El paño tiene cuerpo y el talle M deja espacio para poner un buzo debajo. La uso más que mi campera.'],
+    ['sierra-caida', 'sobrecamisa-sierra', 'Buen corte y linda textura', 'Martín R.', '4', '2026-07-03', 'El cuadro es más sutil en persona. Me gustó el largo de la manga y cómo queda abierta con una remera.'],
+    ['rio-pierna', 'jean-rio', 'El recto de todos los días', 'Sofía P.', '5', '2026-06-21', 'La pierna cae recta y el denim es firme. Elegí mi talle habitual.'],
+    ['nube-tacto', 'jersey-nube', 'Suave desde el primer uso', 'Dani C.', '5', '2026-07-06', 'Muy cómodo para trabajar. El color crudo combina con el resto de mi ropa.'],
+  ].map(([slug, product, title, author, rating, date, body]) => ({ id: slug, slug, values: { title, author, product, rating, date, body } })),
+};
+
+export const storeCollection: Collection = {
+  id:'hilvan-stores', name:'Locales',
+  fields: [
+    { key:'title', name:'Nombre del local', type:'text', required:true }, { key:'zone', name:'Barrio o localidad', type:'text' },
+    { key:'image', name:'Fotografía', type:'image' }, { key:'alt', name:'Descripción de la foto', type:'text' },
+    { key:'hours', name:'Horarios de atención', type:'longtext' },
+  ],
+  entries: ([
+    ['taller','Casa del Taller','Cordón',art.tienda,'Lunes a viernes de 10 a 19 h. Sábados de 11 a 16 h.'],
+    ['rambla','Casa Rambla','Punta Carretas',art.rambla,'Martes a sábado de 11 a 19 h.'],
+    ['pasaje','Pasaje del Mercado','Ciudad Vieja',art.pasaje,'Lunes a viernes de 10 a 18 h.'],
+    ['galeria','La Galería','Centro',art.galeria,'Lunes a sábado de 11 a 18 h.'],
+    ['jardin','Patio Jardín','Prado',art.jardin,'Miércoles a domingo de 12 a 18 h.'],
+    ['plaza','Frente a la Plaza','Parque Rodó',art.plaza,'Martes a sábado de 10 a 19 h.'],
+    ['puerto','El Depósito','Barrio Sur',art.puerto,'Lunes a viernes de 11 a 18 h.'],
+    ['mercado','El Mercado','La Comercial',art.mercado,'Lunes a sábado de 10 a 18 h.'],
+    ['costa','Casa de la Costa','Ciudad de la Costa',art.costa,'Jueves a domingo de 11 a 19 h.'],
+  ] as const).map(([slug,title,zone,pic,hours])=>({id:slug,slug,values:{title,zone,image:pic.src,alt:pic.alt,hours}})),
+};

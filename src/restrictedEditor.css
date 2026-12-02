@@ -1,0 +1,41 @@
+.restricted-toolbar { display: flex; min-width: 0; align-items: center; gap: 12px; }
+.restricted-toolbar h1 { flex: none; display: flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 650; }
+.restricted-site { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.editor-site-label { min-width: 0; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.restricted-route { display: flex; align-items: center; min-width: 0; max-width: 40%; gap: 5px; }
+.restricted-route span, .restricted-status { color: var(--muted); font-size: .75rem; }
+.restricted-route select { min-width: 0; max-width: 100%; }
+.restricted-toolbar-end { display: flex; align-items: center; flex: none; gap: 6px; margin-inline-start: auto; }
+.restricted-body { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.restricted-body > .cms-workspace, .restricted-body > .restricted-workspace { flex: 1; min-height: 0; }
+.restricted-workspace { display: grid; grid-template-columns: minmax(230px, 305px) minmax(0, 1fr); min-width: 0; }
+.restricted-sidebar { min-width: 0; min-height: 0; overflow: auto; background: var(--panel); border-right: 1px solid var(--line); }
+.restricted-scroll { overflow: auto; min-width: 0; min-height: 0; padding: 14px; background: var(--rail); }
+.restricted-paper { position: relative; min-height: 560px; margin-inline: auto; background: white; }
+.restricted-frame { display: block; width: 100%; border: 0; background: white; }
+.restricted-pin { z-index: 1; }
+.restricted-notice { padding: 7px 12px; color: var(--ink); background: var(--panel); border-bottom: 1px solid var(--line); }
+.review-actions, .marketing-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); }
+.review-conversation { display: grid; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); }
+.review-conversation .comment-messages { max-height: 235px; }
+.review-sidebar .panel-heading { position: static; }
+.review-sidebar .comments-list { flex: initial; }
+.marketing-heading { justify-content: space-between; }
+.marketing-heading h2, .marketing-sidebar h3 { font-size: .875rem; }
+.marketing-sidebar h3 { margin: 14px 10px 8px; }
+.marketing-sidebar > p { margin: 8px 10px; color: var(--muted); line-height: 1.45; }
+.marketing-symbol { display: flex; align-items: center; gap: 7px; width: calc(100% - 12px); margin: 3px 6px; padding: 8px;
+  border: 0; border-radius: 4px; color: var(--ink); background: transparent; text-align: left; }
+.marketing-symbol span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.marketing-symbol:hover:not(:disabled) { background: var(--hover); }
+.marketing-components { display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); }
+.marketing-components label { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 680px) {
+  .restricted-workspace { grid-template: minmax(0, auto) minmax(0, 1fr) / minmax(0, 1fr); }
+  .restricted-sidebar { max-height: 42dvh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .restricted-scroll { padding: 6px; }
+  .restricted-toolbar { flex-wrap: nowrap; gap: 6px; padding-left: 4px; }
+  .restricted-toolbar .editor-menu { position: relative; inset: auto; align-items: center; padding: 0; width: auto; }
+  .restricted-status, .restricted-route span { display: none; }
+  .restricted-route { margin-left: auto; max-width: 46%; }
+}

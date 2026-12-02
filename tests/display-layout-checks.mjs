@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import { button, capture, chooseDisplay, eventually, expectStyles, group, setValue } from './layout-inspector.mjs';
+
+export async function checkInlineDisplays(page, inspector, frame, select, captures) {
+  const more = button(inspector, 'Más valores de display'), menu = inspector.getByRole('menu', { name: 'Más valores de display' });
+  const layout = inspector.locator('.layout-section'), vertical = button(inspector, 'Alinear Y');
+  const alignMenu = inspector.getByRole('menu', { name: 'Alinear Y' });
+  const target = frame.locator('#line-target'), card = frame.locator('#line-card');
+  const option = (popup, name) => popup.getByRole('menuitemradio', { name, exact: true });
+  async function align(value) {
+    await vertical.click();
+    await option(alignMenu, value).click();
+    await alignMenu.waitFor({ state: 'hidden' });
+  }
+  async function checkEdge(edge) {
+    await eventually(() => target.evaluate((el, key) => Math.round(el.getBoundingClientRect()[key] -
+      el.ownerDocument.getElementById('line-ref').getBoundingClientRect()[key]), edge), 0, 'Physical line alignment: ' + edge);
+  }
+
+  await select('line-target');
+  const resize = inspector.getByRole('separator', { name: 'Cambiar ancho del panel derecho' });
+  await resize.press('Home');
+  assert.equal(await inspector.evaluate(el => el.offsetWidth), 240);
+  await eventually(() => more.innerText(), 'Inline', 'Normalize the authored two-keyword display without rewriting it.');
+  await eventually(() => vertical.innerText(), 'Línea base', 'Vertical alignment starts at the baseline.');
+  await layout.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  await page.mouse.move(1, 1);
+  await capture(page, captures, 'display-inline', layout);
+  await chooseDisplay(inspector, 'Inline-block');
+  await expectStyles(target, { display: 'inline-block' });
+  await align('Arriba'); await checkEdge('top');
+  await align('Abajo'); await checkEdge('bottom');
+  await align('Desplazamiento…');
+  const offset = inspector.getByRole('textbox', { name: 'Desplazamiento vertical', exact: true });
+  await setValue(offset, '25%');
+  await expectStyles(target, { verticalAlign: '25%' });
+  await button(page, 'Deshacer').click();
+  await expectStyles(target, { verticalAlign: 'bottom' });
+  await button(page, 'Rehacer').click();
+  await expectStyles(target, { verticalAlign: '25%' });
+  await align('Abajo');
+  await button(page, 'Tableta').click();
+  await align('Arriba'); await checkEdge('top');
+  await alignMenu.waitFor({ state: 'hidden' });
+  await vertical.click();
+  await alignMenu.getByRole('menuitem', { name: 'Restablecer' }).click();
+  await expectStyles(target, { verticalAlign: 'bottom' });
+  await align('Arriba');
+  await button(page, 'Escritorio').click();
+  await expectStyles(target, { verticalAlign: 'bottom' });
+
+  await select('line-card');
+  await chooseDisplay(inspector, 'Inline-flex');
+  await expectStyles(card, { display: 'inline-flex' });
+  assert.equal(await vertical.count(), 0, 'Inline-flex exposes its two flex axes.');
+  await button(group(inspector, 'Alineación visual'), 'Centro').click();
+  await expectStyles(card, { justifyContent: 'center', alignItems: 'center' });
+  const gapLabelFits = await group(inspector, 'Separación flex').locator('.property-slider').evaluate(row => {
+    const text = document.createRange();
+    text.selectNodeContents(row.querySelector('.field-label'));
+    const slider = row.querySelector('input[type=range]').getBoundingClientRect();
+    return text.getBoundingClientRect().right + 2 <= slider.left;
+  });
+  assert(gapLabelFits, 'The gap slider and label remain separate at the minimum inspector width.');
+  await layout.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  await page.mouse.move(1, 1);
+  await capture(page, captures, 'display-inline-flex', layout);
+  await more.press('ArrowDown');
+  const selected = option(menu, 'Inline-flex');
+  await selected.and(page.locator(':focus')).waitFor();
+  assert.equal(await selected.getAttribute('aria-checked'), 'true');
+  assert.deepEqual(await menu.getByRole('menuitemradio').allTextContents(), ['Inline-block', 'Inline-flex', 'Inline-grid', 'Inline', 'Oculto']);
+  await selected.press('ArrowDown');
+  const grid = option(menu, 'Inline-grid');
+  await grid.and(page.locator(':focus')).waitFor();
+  await grid.press('Enter');
+  await expectStyles(card, { display: 'inline-grid' });
+  await group(inspector, 'Dirección de grid').waitFor();
+  assert.equal(await group(inspector, 'Dirección flex').count(), 0);
+  await chooseDisplay(inspector, 'Inline-flex');
+  await more.click();
+  await grid.hover();
+  const tip = page.getByRole('tooltip').filter({ hasText: 'display: inline-grid' });
+  await tip.waitFor();
+  assert.equal(await grid.getAttribute('title'), null);
+  assert.equal(await tip.getAttribute('data-side'), 'left');
+  await capture(page, captures, 'display-menu', layout, menu);
+  await menu.press('Escape');
+  await tip.waitFor({ state: 'hidden' });
+  await chooseDisplay(inspector, 'table-cell', true);
+  await expectStyles(card, { display: 'table-cell' });
+  await vertical.click();
+  assert.deepEqual(await alignMenu.getByRole('menuitemradio').allTextContents(), ['Línea base', 'Arriba', 'Centro', 'Abajo']);
+  await alignMenu.press('Escape');
+  await more.click();
+  await option(menu, 'table-cell').and(page.locator(':focus')).waitFor();
+  await menu.getByRole('menuitem', { name: 'Restablecer' }).click();
+  await expectStyles(card, { display: 'block' });
+  await button(group(inspector, 'Display'), 'Oculto').click();
+  await expectStyles(card, { display: 'none' });
+  assert.equal(await vertical.count(), 0);
+  assert.equal(await group(inspector, 'Dirección de grid').count(), 0);
+  await chooseDisplay(inspector, 'Inline-grid');
+  await expectStyles(card, { display: 'inline-grid' });
+  await button(page, 'Tableta').click();
+  await chooseDisplay(inspector, 'Oculto');
+  await expectStyles(card, { display: 'none' });
+  await button(page, 'Escritorio').click();
+  await expectStyles(card, { display: 'inline-grid' });
+  assert(await layout.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  await button(page, 'Menú de Forma').click();
+  await page.getByRole('menuitem', { name: 'Tema', exact: true }).click();
+  const theme = page.getByRole('dialog', { name: 'Personalizar tema' });
+  await group(theme, 'Tema general').getByRole('radio', { name: 'Claro', exact: true }).check();
+  await button(theme, 'Cerrar diálogo').click();
+  await page.locator('html[data-forma-theme=light]').waitFor();
+  await select('line-target');
+  await more.click();
+  assert(await option(menu, 'Inline-grid').isDisabled());
+  assert.equal(await option(menu, 'Inline-block').getAttribute('aria-checked'), 'true');
+  await capture(page, captures, 'display-menu-light', layout, menu);
+  await frame.locator('#line-ref').click({ force: true });
+  await menu.waitFor({ state: 'hidden' });
+}

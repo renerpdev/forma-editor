@@ -1,0 +1,9 @@
+.ai-reference { display: grid; min-width: 0; gap: 6px; }
+.ai-reference-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ai-reference-actions small { min-width: 0; max-width: 100%; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.ai-reference-actions .button { min-height: 31px; }
+.ai-record-dialog { width: min(540px, 100%); }
+.ai-record-dialog textarea { min-height: 116px; resize: vertical; }
+.ai-progress-icon { animation: ai-progress-spin .9s linear infinite; }
+@keyframes ai-progress-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ai-progress-icon { animation: none; } }

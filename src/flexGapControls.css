@@ -1,0 +1,18 @@
+.flex-gap-controls {
+  --lock-width: 25px; --lock-gap: 3px;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--lock-width); align-items: center; gap: 5px var(--lock-gap); min-width: 0;
+}
+.layout-section .style-fields .flex-gap-controls > .control-row {
+  grid-column: 1; grid-template-columns: minmax(max-content, 1fr) minmax(0, calc(var(--style-control-max) - var(--lock-width) - var(--lock-gap))); min-width: 0;
+}
+.flex-gap-controls > .control-row > .field-label { white-space: nowrap; }
+.flex-gap-controls .property-slider > div:has(> .var-link) { position: relative; grid-template-columns: minmax(20px, 1fr) 6.5ch; }
+.flex-gap-controls .property-slider > div > .var-link { position: absolute; width: 16px; inset-inline-end: calc(6.5ch - 8px); top: -7px; z-index: 1; }
+.flex-gap-controls .property-slider input[type=range]:disabled { opacity: .45; cursor: default; }
+.flex-gap-lock {
+  grid-area: 1 / 2; display: grid; place-items: center; width: var(--lock-width); height: 26px; padding: 0;
+  border: 1px solid var(--control-line); border-radius: 3px; background: var(--field); color: var(--muted);
+}
+.flex-gap-lock[aria-pressed=true] { color: var(--ink); }
+.flex-gap-lock:hover { color: var(--ink); background: var(--hover); }
+.flex-gap-error { grid-column: 1 / -1; font-size: .72rem; color: var(--danger); }

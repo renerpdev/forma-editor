@@ -1,0 +1,96 @@
+.site-fonts { min-width: 0; container-type: inline-size; }
+.font-section { display: grid; gap: 14px; min-width: 0; padding-block: 24px; border-top: 1px solid var(--account-line); }
+.font-section:first-child { padding-top: 0; border-top: 0; }
+.font-section h2 { margin: 0; font-size: 1rem; font-weight: 650; }
+.font-section p, .font-section ul { margin: 0; }
+.font-catalog-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: 16px; align-items: end; }
+.font-catalog-field { max-width: none; }
+.font-help, .font-empty, .font-stack, .font-metadata, .site-font-dialog small {
+  color: var(--muted); font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+.font-help a { color: var(--accent-text); }
+.font-catalog-input {
+  display: grid; grid-template-columns: minmax(0, 1fr) 30px; align-items: stretch; min-height: 34px;
+  border: 1px solid var(--control-line); border-radius: var(--radius); background: var(--account-field);
+}
+.font-catalog-input:not(:has(:disabled)):hover { border-color: #737379; }
+:where(:root[data-keyboard-focus]) .font-catalog-input:focus-within { outline: 2px solid #77b6ff; outline-offset: 1px; }
+.font-catalog-field .font-catalog-input > input {
+  height: 100%; min-height: 32px; width: 100%; padding: 5px 9px; outline: 0; border: 0; border-radius: var(--radius);
+  font-size: .8125rem; background: transparent;
+}
+.font-catalog-input > .font-catalog-arrow {
+  --select-arrow-inset: 10px; min-height: 32px; border: 0; border-left: 1px solid var(--account-line);
+  border-radius: 0; background-color: transparent;
+}
+.font-catalog-list { padding-block: 3px; }
+.font-catalog-list [role=option] {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 7px; min-height: 29px;
+  padding: 5px 10px; line-height: 1.35; cursor: pointer; overflow-wrap: anywhere;
+}
+.font-catalog-list [role=option] > svg { grid-column: 1; grid-row: 1; color: var(--accent-text); }
+.font-catalog-list [role=option] > span { grid-column: 2; }
+.font-catalog-list [role=option] > small { grid-column: 3; color: var(--muted); }
+.font-catalog-list [role=option][aria-disabled=true] { display: block; color: var(--muted); cursor: default; }
+.font-catalog-list [data-active=true], .font-catalog-list [role=option]:not([aria-disabled]):hover { background: var(--hover); }
+.font-variants {
+  display: grid; gap: 15px; padding: 15px; border: 1px solid var(--account-line);
+  border-radius: var(--radius); background: var(--account-panel);
+}
+.font-variant-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 24px; }
+.font-variant-fields fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.font-variant-fields legend { margin: 0 0 5px; padding: 0; font-size: .8125rem; font-weight: 620; }
+.font-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 2px 12px; }
+.font-checks label { display: flex; align-items: center; gap: 7px; min-height: 25px; width: fit-content; font-size: .8125rem; cursor: pointer; }
+.font-checks input { margin: 0; flex: none; width: 14px; height: 14px; }
+.font-add-actions, .font-custom-upload, .font-retry, .font-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.font-custom-upload { align-items: start; }
+.font-section + .font-installed { border-top: 0; padding-top: 8px; }
+.font-list { list-style: none; padding: 0; border-block-start: 1px solid var(--account-line); }
+.font-list > li {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 56px;
+  padding: 9px 10px; border-block-end: 1px solid var(--account-line);
+}
+.font-record { display: grid; gap: 3px; min-width: 0; }
+.font-record > strong { font-size: .85rem; font-weight: 625; overflow-wrap: anywhere; }
+.font-metadata { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 0; }
+.font-metadata span { white-space: nowrap; }
+.font-metadata span + span { padding-inline-start: 8px; margin-inline-start: 8px; border-inline-start: 1px solid var(--control-line); }
+.font-row-actions { flex: none; gap: 6px; }
+.font-list .button.secondary { background: transparent; }
+.font-list .button.secondary:hover:enabled { background: var(--hover); }
+.font-empty { padding: 12px 0; border-block: 1px solid var(--account-line); }
+.site-font-dialog { width: 460px; }
+.site-font-dialog .modal-heading h2 { min-width: 0; overflow-wrap: anywhere; }
+.site-font-dialog .form-grid { gap: 15px; }
+.site-font-dialog .modal-body > p { line-height: 1.5; }
+.font-face-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.font-file-info { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.font-file-info strong { min-width: 0; overflow-wrap: anywhere; font-size: .85rem; font-weight: 600; }
+.font-file-info > span { color: var(--muted); font-size: .75rem; white-space: nowrap; }
+.font-fallback-list { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.font-fallback-list:empty { display: none; }
+.font-fallback-list > li { display: grid; grid-template-columns: 1.2em minmax(0, 1fr) repeat(3, auto); gap: 4px; align-items: center; }
+.font-fallback-list input {
+  width: 100%; min-height: 34px; padding: 6px 8px; border-radius: var(--radius); border: 1px solid var(--control-line);
+  color: var(--ink); background: var(--field); font-size: .875rem;
+}
+.font-fallback-order { color: var(--muted); font-size: .8125rem; }
+.font-add-fallback { justify-self: start; }
+@container (max-width: 40rem) {
+  .font-catalog-row { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .font-list > li { align-items: start; flex-wrap: wrap; padding-inline: 0; }
+}
+@container (max-width: 28rem) {
+  .font-variant-fields { grid-template-columns: minmax(0, 1fr); }
+  .font-custom-upload { align-items: start; flex-direction: column; }
+  .font-row-actions { width: 100%; }
+}
+@media (pointer: coarse) {
+  .font-section .button, .font-checks label, .font-catalog-list [role=option], .font-catalog-input > .font-catalog-arrow { min-height: 40px; }
+  .font-catalog-field .font-catalog-input > input, .site-font-dialog :is(input, select) { font-size: 1rem; }
+  .font-fallback-list .icon-button { width: 32px; height: 38px; }
+}
+@media (forced-colors: active) {
+  .font-catalog-list [data-active=true] { outline: 1px solid Highlight; outline-offset: -2px; }
+}

@@ -1,0 +1,5 @@
+# Older saved pages and cached application versions use these paths.
+/google-mark.png             /google-mark.webp              200
+/media/architecture.jpg      /media/architecture.webp       200
+/media/interior.jpg          /media/interior.webp           200
+/media/plantillas/:name.jpg  /media/plantillas/:name.webp   200

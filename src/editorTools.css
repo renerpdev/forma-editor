@@ -1,0 +1,49 @@
+.editor-tool-dialog { width: min(480px, 100%); }
+.editor-find-body { display: grid; gap: 8px; }
+.editor-find-results { max-height: min(350px, 45dvh); overflow: auto; overscroll-behavior: contain; }
+.editor-find-result {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 38px; padding: 5px 8px;
+  background: transparent; border: 0; border-radius: var(--radius); color: var(--ink); text-align: start;
+}
+.editor-find-result:is(:hover, [data-active]) { background: var(--accent-light); }
+.editor-find-result svg, .editor-find-result small { color: var(--muted); }
+.editor-find-result span { display: grid; min-width: 0; gap: 1px; }
+.editor-find-result :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editor-find-result strong { font-weight: 570; }
+.editor-css-dialog { width: min(760px, 100%); }
+.editor-css-dialog textarea {
+  display: block; width: 100%; height: min(400px, 50dvh); resize: vertical; padding: 10px;
+  background: var(--field); color: var(--ink); border: 1px solid var(--control-line);
+  font: .78rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; white-space: pre;
+}
+.editor-shortcuts, .editor-help { display: grid; gap: 14px; }
+.editor-shortcuts h3, .editor-help h3 { font-size: .875rem; }
+.editor-shortcuts dl { margin: 5px 0 0; }
+.editor-shortcuts dl > div {
+  display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 29px;
+  border-bottom: 1px solid var(--line); font-size: .8125rem;
+}
+.editor-shortcuts dd { margin: 0; }
+.editor-shortcuts kbd { color: var(--muted); font: inherit; white-space: nowrap; }
+.editor-help p { margin: 5px 0 8px; font-size: .8125rem; }
+.editor-help a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-text); }
+.editor-help-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.editor-help-actions [role=status]:empty, .editor-css-dialog [role=status]:empty { display: none; }
+.app-shell[hidden] { display: none; }
+.app-shell.is-role-preview { grid-template-rows: auto auto minmax(0, 1fr); }
+.is-role-preview .forma-loading-inline { color: var(--ink); }
+.editor-role-preview { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 12px; border-bottom: 1px solid var(--line); background: var(--accent-light); color: var(--ink); font-size: .8125rem; }
+.editor-role-preview .button { min-height: 28px; }
+.editor-role-preview-status { display: grid; gap: 2px; }
+.editor-role-preview-status small { color: var(--muted); }
+
+:root[data-forma-theme=light] :is(.editor-menu-logo, .rail-button:hover, .rail-button.active, .toolbar-modes button:hover,
+  .project-button:hover, .icon-button:hover:not(:disabled), .breadcrumbs button:hover, .breadcrumbs button[aria-current=true],
+  .block-tile:hover, .block-tile:focus-visible, .tile-face, .style-options button[aria-pressed=true], .style-options button:hover,
+  .tree-root.current, .tree-row.current, .page-row.current, .cms-text-action:hover) { color: var(--ink); }
+:root[data-forma-theme=light] :is(.design-viewport, .site-preview, .grapes-mount .gjs-cv-canvas, .canvas-board[data-expanded=true]) {
+  background-color: #dfe6ee; scrollbar-color: #9aabbd #edf2f7;
+}
+:root[data-forma-theme=light] :is(.app-shell .account-menu-panel, .cms-discard, .device-picker button.active) { background: var(--tile); color: var(--ink); }
+:root[data-forma-theme=light] .button.danger { background: #f9e1e5; }

@@ -1,0 +1,56 @@
+.toolbar-right { gap: 6px; }
+.toolbar-right .toolbar-divider { display: none; }
+.toolbar-right .preview-button { width: 26px; height: 26px; min-height: 0; padding: 0; }
+.publish-controls { display: flex; align-items: center; gap: 6px; position: relative; }
+.toolbar:has(.publish-menu) { z-index: 12; }
+.publish-controls > .button { height: 26px; min-height: 0; padding: 3px 9px; font-size: .76rem; }
+.publish-trigger { background: var(--tile); color: var(--ink); border-color: var(--control-line); }
+.publish-trigger:hover, .publish-trigger[aria-expanded=true] { background: var(--hover); }
+.publish-menu { position: absolute; top: calc(100% + 7px); right: 0; z-index: 75; width: min(394px, calc(100vw - 14px));
+  max-height: calc(100dvh - 85px); overflow: auto; overscroll-behavior: contain; background: var(--tile);
+  color: var(--ink); border: 1px solid var(--control-line); border-radius: 5px; box-shadow: 0 7px 24px #0006; text-align: left; }
+.publish-menu:focus { outline: none; }
+.publish-menu > header, .publish-menu > footer, .publish-target, .publish-setup, .publish-feedback { padding: 10px 12px; }
+.publish-menu > header, .publish-menu > footer { display: flex; align-items: center; gap: 8px; }
+.publish-menu > header { justify-content: space-between; }
+.publish-menu h2, .publish-menu h3, .share-empty h3 { margin: 0; font-weight: 600; font-size: .8rem; }
+.publish-target, .publish-queue-note, .publish-menu > footer { border-top: 1px solid var(--line); }
+.publish-queue-note { display: flex; align-items: flex-start; gap: 6px; color: var(--muted); font-size: .7rem; }
+.publish-queue-note svg { flex: none; margin-block-start: 2px; }
+.publish-target { display: grid; gap: 4px; }
+.publish-target h3 { margin-bottom: 3px; }
+.publish-destination-line, .publish-domain, .publish-meta, .publish-confirm { display: flex; align-items: center; gap: 7px; }
+.publish-destination-line { min-width: 0; font-size: .78rem; }
+.publish-destination-line label { overflow-wrap: anywhere; cursor: pointer; }
+.publish-target input { width: 14px; height: 14px; margin: 0; flex: none; accent-color: #2875d0; }
+.publish-domain { min-width: 0; color: var(--ink); text-decoration: none; }
+.publish-domain span { overflow-wrap: anywhere; }
+.publish-domain svg { flex: none; color: var(--muted); }
+.publish-domain:hover, .publish-domain:focus-visible { color: var(--accent-text); text-decoration: underline; }
+.publish-details { display: grid; gap: 4px; margin-inline-start: 21px; font-size: .73rem; line-height: 1.45; color: var(--muted); }
+.publish-meta, .publish-confirm { flex-wrap: wrap; }
+.publish-meta time { color: var(--success-text); }
+.publish-action { padding: 1px 0; border: 0; background: transparent; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.publish-action:is(:hover,:focus-visible):enabled { color: var(--ink); }
+.publish-note { margin: 0; }
+.publish-confirm { margin-block: 2px; }
+.share-empty p { color: var(--muted); }
+.publish-menu > footer { justify-content: flex-end; flex-wrap: wrap; }
+.publish-menu .button, .share-modal .button { font-size: .75rem; min-height: 26px; }
+.publish-feedback p, p.publish-setup { margin: 0; line-height: 1.5; }
+.publish-feedback button { padding: 0; border: 0; color: var(--accent-text); background: none; text-decoration: underline; }
+.share-empty, .share-destination { display: flex; align-items: center; gap: 8px; }
+.share-modal { width: min(548px, calc(100vw - 24px)); }
+.share-modal .modal-body { display: grid; gap: 12px; }
+.share-empty, .share-destination { border: 1px solid var(--line); background: var(--field); border-radius: 5px; gap: 12px; padding: 12px; }
+.share-empty > div, .share-destination > div { flex: 1; min-width: 0; }
+.share-empty p { margin: 4px 0 0; font-size: .78rem; }
+.share-destination label { display: grid; gap: 5px; }
+.share-destination input { width: 100%; border: 0; padding: 0; background: transparent; color: var(--muted); text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  .share-destination, .share-empty { flex-wrap: wrap; }
+  .share-destination > div, .share-empty > div { flex-basis: 75%; }
+}
+
+.published-preview { display: flex; flex-direction: column; height: 100dvh; }
+.published-preview > p { margin: 1rem; }

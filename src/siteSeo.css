@@ -1,0 +1,33 @@
+.site-seo { container-type: inline-size; }
+.seo-intro { padding-bottom: 24px; }
+.seo-intro h2 { margin: 0; font-size: 1.05rem; font-weight: 650; }
+.seo-intro p { max-width: 78ch; margin: 6px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+.seo-section { border-top: 1px solid var(--account-line); padding: 20px 0 26px; }
+.seo-section .site-settings-section-title { margin-bottom: 15px; align-items: center; }
+.seo-section h3 { margin: 0; font-size: .9375rem; font-weight: 650; }
+.seo-section fieldset { min-width: 0; display: grid; gap: 18px; margin: 0; padding: 0; border: 0; }
+.seo-section > p { margin: 10px 0 0; }
+.seo-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: 16px; align-items: center; }
+.seo-row p { margin: 0; color: var(--muted); font-size: .765rem; line-height: 1.5; overflow-wrap: anywhere; }
+.seo-row p a { color: var(--accent-text); }
+.seo-row .account-field { max-width: none; min-width: 0; }
+.seo-row textarea { min-height: 74px; font-family: ui-monospace, monospace; }
+.seo-toggles { display: grid; justify-items: start; gap: 6px; }
+.seo-switch-label, .seo-filename, .seo-upload { display: flex; align-items: center; gap: 9px; }
+.seo-switch-label { width: fit-content; min-height: 30px; font-size: .8125rem; cursor: pointer; }
+.seo-switch-label:has(:disabled) { color: var(--muted); cursor: default; }
+.seo-upload { flex-wrap: wrap; }
+.seo-filename { color: var(--muted); }
+@container (max-width: 40rem) {
+  .seo-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .seo-toggles { gap: 4px; }
+}
+@media (pointer: coarse) {
+  .seo-switch-label, .seo-section .button, .seo-upload .icon-button { min-height: 40px; }
+  .seo-section .field input, .seo-section .field textarea { font-size: 1rem; }
+}
+.site-seo[aria-busy=true] .forma-switch {
+  border-color: var(--control-line);
+  background: var(--hover);
+}
+.site-seo[aria-busy=true] .forma-switch::after { display: none; }

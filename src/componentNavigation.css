@@ -1,0 +1,17 @@
+.component-breadcrumb, .component-crumb, .component-breadcrumb button, .component-crumb > span {
+  display: flex; align-items: center; min-width: 0; gap: 5px;
+}
+.component-breadcrumb { max-width: min(43vw, 44rem); overflow-x: auto; scrollbar-width: thin; }
+.component-breadcrumb button, .component-crumb > span { flex: none; max-width: 13rem; min-height: 26px; padding: 3px 5px; border: 0; border-radius: 3px; background: none; }
+.component-breadcrumb button { color: var(--muted); }
+.component-breadcrumb button:hover, .component-breadcrumb button:focus-visible { background: var(--hover); color: var(--ink); }
+.component-breadcrumb button > span, .component-crumb > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.component-crumb { flex: none; }
+.component-crumb > svg { color: var(--quiet); }
+.component-active-variant { color: var(--muted); font-size: .75rem; margin-inline-end: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-forma-component-root-selected] .gjs-toolbar { display: none !important; }
+.component-context-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; flex: none; gap: 8px; padding: 5px 8px;
+  color: var(--ink); background: var(--panel); border-top: 1px solid var(--line); font-size: .75rem; }
+.component-context-bar > span { color: var(--muted); overflow-wrap: anywhere; }
+.component-context-bar .button { min-height: 24px; padding: 3px 7px; font-size: .75rem; }
+@media (max-width: 600px) { .component-breadcrumb { max-width: 66vw; } .component-breadcrumb button, .component-crumb > span { max-width: 9rem; } }

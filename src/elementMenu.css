@@ -1,0 +1,67 @@
+.element-menu-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+.element-context-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: max-content;
+  min-width: 222px;
+  max-width: min(276px, calc(100vw - 12px));
+  max-height: calc(100vh - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--control-line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 8px 28px #0007, 0 2px 7px #0005;
+  font-size: .8125rem;
+  pointer-events: auto;
+}
+.element-submenu { min-width: 176px; }
+.element-menu-heading {
+  margin: 0 -4px 3px;
+  padding: 6px 10px 7px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent-text);
+  font-size: .75rem;
+  font-weight: 650;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.element-menu-divider { height: 1px; margin: 3px 2px; background: var(--line); }
+.element-context-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 27px;
+  width: 100%;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  text-align: left;
+}
+.element-context-menu button > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.element-menu-icon, .element-context-menu kbd { color: var(--muted); }
+.element-context-menu button > svg { flex: none; }
+.element-context-menu kbd { font: inherit; font-size: .6875rem; white-space: nowrap; }
+.element-context-menu button.danger:not(:disabled) { color: var(--danger); }
+.element-context-menu button.danger:not(:disabled) .element-menu-icon { color: inherit; }
+.element-context-menu button:not(:disabled):is(:hover, :focus-visible, [aria-expanded=true]) {
+  outline: 0;
+  background: var(--accent-light);
+}
+.element-context-menu button:disabled { color: var(--quiet); opacity: .56; }

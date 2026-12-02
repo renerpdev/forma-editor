@@ -1,0 +1,77 @@
+.form-inbox {
+  --inbox-columns: 16px minmax(0, 1fr) minmax(8.5rem, .45fr) minmax(8rem, .38fr);
+  container-type: inline-size;
+  min-width: 0;
+}
+.form-inbox-header {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px 18px; margin-bottom: 22px;
+}
+.form-inbox h2 { font-size: 1.05rem; line-height: 1.35; font-weight: 650; }
+.form-inbox-total {
+  color: var(--muted); font-size: .8125rem; line-height: 1.5;
+  margin-top: 4px; font-variant-numeric: tabular-nums;
+}
+.form-inbox .button { min-height: 32px; }
+.form-inbox-filter { max-width: min(100%, 22rem); margin-bottom: 18px; }
+.form-inbox-filter select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.form-inbox-list { list-style: none; padding: 0; margin: 0; }
+.form-inbox-columns, .form-inbox-submission summary, .form-inbox-skeleton-row {
+  display: grid; grid-template-columns: var(--inbox-columns); align-items: center;
+  gap: 4px 10px; padding-inline: 8px;
+}
+.form-inbox-columns {
+  min-height: 32px; border-block: 1px solid var(--account-line); color: var(--muted);
+  background: var(--account-panel); font-size: .75rem; line-height: 1.4;
+}
+.form-inbox-columns > :first-child { grid-column: 2; }
+.form-inbox-submission, .form-inbox-skeleton-row { border-bottom: 1px solid var(--account-line); }
+.form-inbox-submission summary, .form-inbox-skeleton-row { min-height: 60px; padding-block: 9px; }
+.form-inbox-submission summary { list-style: none; cursor: pointer; }
+.form-inbox-submission summary::-webkit-details-marker { display: none; }
+.form-inbox-submission summary:hover { background: var(--account-panel); }
+.form-inbox-submission summary:focus-visible { outline-offset: -2px; }
+.form-inbox-chevron { color: var(--muted); }
+.form-inbox-submission[open] .form-inbox-chevron { transform: rotate(90deg); }
+.form-inbox-name { display: grid; min-width: 0; gap: 3px; overflow-wrap: anywhere; }
+.form-inbox-name strong { font-size: .8125rem; font-weight: 610; line-height: 1.4; }
+.form-inbox-metadata { display: contents; }
+.form-inbox-origin, .form-inbox-submission time, .form-inbox-status {
+  color: var(--muted); font-size: .75rem; line-height: 1.45;
+}
+.form-inbox-submission time { font-variant-numeric: tabular-nums; }
+.form-inbox-status { display: inline-flex; align-items: center; gap: 6px; }
+.form-inbox-status svg { flex: none; }
+.form-inbox-status.is-sent { color: var(--success-text); }
+.form-inbox-status.is-failed { color: var(--danger); }
+.form-inbox-fields { display: grid; gap: 8px; margin: 0; padding: 3px 8px 16px 34px; font-size: .8125rem; line-height: 1.5; }
+.form-inbox-fields > div { display: grid; grid-template-columns: minmax(5rem, .5fr) minmax(0, 1.5fr); gap: 3px 12px; }
+.form-inbox-fields dt, .form-inbox-fields dd { overflow-wrap: anywhere; }
+.form-inbox-fields dt { color: var(--muted); }
+.form-inbox-fields dd { margin: 0; white-space: pre-wrap; }
+.form-inbox-more { padding-block: 13px; }
+.form-inbox-empty {
+  display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 180px; padding: 20px;
+  border: 1px solid var(--account-line); border-radius: 6px; background: var(--account-panel); text-align: center;
+}
+.form-inbox-empty > svg { color: var(--muted); }
+.form-inbox-empty p { font-size: .875rem; line-height: 1.5; }
+.form-inbox-empty > div, .form-inbox-issue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.form-inbox-empty > div { justify-content: center; }
+.form-inbox-issue { margin-block: 12px; }
+.form-inbox-issue p { overflow-wrap: anywhere; }
+@container (max-width: 35rem) {
+  .form-inbox-columns { display: none; }
+  .form-inbox-list { border-top: 1px solid var(--account-line); }
+  .form-inbox-submission summary, .form-inbox-skeleton-row { grid-template-columns: 15px minmax(0, 1fr); padding-inline: 3px; column-gap: 8px; }
+  .form-inbox-chevron { align-self: start; margin-top: 3px; }
+  .form-inbox-metadata { display: flex; grid-column: 2; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .form-inbox-fields { padding-inline-start: 26px; }
+}
+@container (max-width: 23rem) {
+  .form-inbox-fields > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .form-inbox .button, .form-inbox-filter select { min-height: 40px; }
+  .form-inbox-filter select { font-size: 1rem; }
+}

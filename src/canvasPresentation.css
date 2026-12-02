@@ -1,0 +1,49 @@
+.canvas-filter-definitions { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.canvas-board, .canvas-live-frame, .canvas-live-area { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.canvas-board { overflow: hidden; }
+.canvas-board-track { display: contents; }
+.canvas-live-area { isolation: isolate; --canvas-ruler-height: 0px; padding-bottom: var(--canvas-ruler-height); }
+.canvas-live-area.has-ruler { --canvas-ruler-height: 21px; }
+.canvas-live-area .design-viewport[hidden] { display: none; }
+.canvas-region .grapes-mount .gjs-frame-wrapper { width: var(--forma-frame-width) !important; }
+.canvas-region .gjs-frame-wrapper, .canvas-region .site-preview .frame-shell, .canvas-reference-image { filter: var(--forma-content-filter, none); }
+/* Forma draws hover edges. Leave GrapesJS badges, selection and drop targets intact. */
+.canvas-region .grapes-mount .gjs-highlighter[data-hl]:not(.gjs-highlighter-warning) { outline: none; }
+.canvas-board[data-expanded=true] {
+  flex-direction: row; align-items: stretch; gap: 14px; overflow: auto; overscroll-behavior: contain;
+  padding: 8px 12px 12px; background: var(--tile); scrollbar-width: thin;
+}
+.canvas-board[data-expanded=true] .canvas-board-track > .canvas-breakpoint-frame { flex: 0 0 var(--tile-width); }
+.canvas-breakpoint-frame { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.canvas-frame-caption { display: flex; align-items: center; flex: none; gap: 5px; min-height: 28px; min-width: 0; overflow: hidden;
+  color: var(--muted); font-size: .7rem; line-height: 1.15; white-space: nowrap; }
+.canvas-frame-caption strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 580; }
+.canvas-caption-width { margin-left: auto; font-variant-numeric: tabular-nums; }
+.canvas-frame-caption[data-compact=true] { flex-direction: column; justify-content: center; align-items: center; gap: 1px; }
+.canvas-frame-caption[data-compact=true] .canvas-caption-width { max-width: 100%; margin: 0; font-size: .61rem; }
+.canvas-live-frame .canvas-frame-caption { color: var(--accent-text); }
+.canvas-board[data-expanded=true] .canvas-live-area { outline: 1px solid var(--accent); }
+.canvas-reference-image { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: white; }
+.canvas-reference-image iframe { display: block; border: 0; max-width: none; transform-origin: left top; pointer-events: none; }
+.canvas-activate-frame { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
+.canvas-activate-frame:hover, :where(:root[data-keyboard-focus]) .canvas-activate-frame:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+
+.canvas-instruments { position: absolute; z-index: 3; inset: 0 0 var(--canvas-ruler-height); overflow: hidden; pointer-events: none; }
+.canvas-instrument-frame { position: absolute; overflow: hidden; }
+.canvas-guides { position: absolute; inset: 0; margin-inline: auto; display: grid; gap: 1.4%; overflow: hidden; }
+.canvas-guides i { min-width: 0; border-inline: 1px solid rgb(42 128 205 / 65%); }
+.canvas-guides[data-guides=filled] i { background: rgb(83 160 221 / 19%); border-color: rgb(42 128 205 / 45%); }
+.canvas-box-overlay, .canvas-box-overlay i { position: absolute; box-sizing: border-box; }
+.canvas-box-overlay[data-box=hover] { outline: 1px solid #2788ff; outline-offset: -1px; }
+.canvas-box-margin { border-style: solid; border-color: rgb(234 153 61 / 42%); }
+.canvas-box-negative-margin { inset: 0; border-style: dashed; border-color: rgb(229 112 48 / 58%); }
+.canvas-box-padding { border-style: solid; border-color: rgb(85 185 108 / 42%); }
+.canvas-crosshair { position: absolute; inset-block: 0; width: 1px; background: #1881cc; }
+.canvas-ruler { position: absolute; z-index: 4; inset: auto 0 0; height: var(--canvas-ruler-height); overflow: hidden;
+  border-top: 1px solid var(--control-line); background: var(--bar); color: var(--muted); pointer-events: none; }
+.canvas-ruler svg { display: block; overflow: hidden; }
+.canvas-ruler line { stroke: #a3a5ad; stroke-width: 1px; shape-rendering: crispEdges; }
+.canvas-ruler text { fill: currentColor; font: 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.canvas-pointer-value { position: absolute; top: 1px; height: 15px; max-width: 100%; overflow: hidden; padding: 1px 3px; color: #fff; background: #185d8f;
+  font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }

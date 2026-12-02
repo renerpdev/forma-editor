@@ -1,0 +1,63 @@
+.canvas-board[data-component-canvas=true] {
+  display: flex; flex-direction: column; align-items: safe center; overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #686871 #303033; background: #3d3d40;
+}
+.canvas-board[data-component-canvas=true] > .canvas-board-track {
+  display: flex; flex: none; width: max-content; align-items: center; flex-direction: column;
+  margin: auto; padding: var(--component-board-padding); gap: var(--component-frame-gap);
+}
+.canvas-board[data-component-canvas=true][data-orientation=horizontal] > .canvas-board-track { flex-direction: row; align-items: center; }
+.canvas-board[data-compact-component=true][data-orientation=horizontal] > .canvas-board-track {
+  display: grid; grid-template-columns: repeat(var(--component-frame-count),max-content);
+}
+.canvas-board[data-compact-component=true][data-orientation=horizontal] .canvas-add-variant { grid-column: 1 / -1; }
+.canvas-variant-frame {
+  position: relative; box-sizing: content-box; flex: none; display: flex; flex-direction: column; width: var(--variant-width);
+  min-width: 0; min-height: 0; padding: 7px; color: var(--muted); border-radius: 7px;
+}
+.canvas-variant-frame[data-active=true] { box-shadow: inset 0 0 0 1px #626266; }
+.canvas-variant-reference:hover, .canvas-variant-reference:focus-within { box-shadow: inset 0 0 0 1px #9d9da4; }
+.canvas-variant-frame > .canvas-live-area { flex: none; width: 100%; }
+.canvas-variant-frame .design-viewport { width: 100%; scrollbar-width: none; }
+.canvas-variant-frame .canvas-region, .canvas-variant-frame .gjs-cv-canvas { background: transparent; }
+.component-frame-caption {
+  flex: none; display: flex; align-items: center; gap: 4px; min-width: 0; height: 26px;
+  padding-bottom: 4px; font-size: .75rem; line-height: 1.15; color: var(--muted);
+}
+.component-frame-caption > svg { flex: none; }
+.variant-name { min-width: 0; max-width: 100%; }
+.variant-name > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.variant-name:not(.navigator-variant) { padding: 1px 2px; border: 0; border-radius: 3px; background: transparent; text-align: start; }
+button.variant-name:not(.navigator-variant):hover { background: var(--hover); }
+.component-frame-caption > button, .component-frame-caption > .variant-name-editing { position: relative; z-index: 1; }
+.variant-name-editing { display: inline-flex; align-items: center; }
+.variant-name-editing input {
+  width: 100%; min-width: 0; height: 22px; padding: 1px 4px; color: var(--ink); background: var(--field);
+  border: 1px solid var(--accent); border-radius: 3px; font: inherit;
+}
+:where(:root[data-keyboard-focus]) .variant-name-editing input:focus { outline: 1px solid var(--accent); outline-offset: -1px; }
+.variant-name-editing input[aria-invalid=true] { border-color: var(--danger); outline-color: var(--danger); }
+.component-frame-caption > .variant-name-editing { flex: none; width: 15ch; max-width: none; z-index: 2; }
+.component-active-variant.variant-name-editing { width: 15ch; }
+.canvas-variant-frame[data-active=true] .component-frame-caption { color: var(--ink); }
+.canvas-variant-image { position: relative; min-height: 1px; overflow: hidden; filter: var(--forma-content-filter, none); }
+.canvas-variant-image iframe { display: block; border: 0; max-width: none; transform-origin: top left; pointer-events: none; background: white; }
+.canvas-variant-activate { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 7px; background: transparent; cursor: pointer; }
+:where(:root[data-keyboard-focus]) .canvas-variant-activate:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 0; }
+.canvas-add-variant { display: inline-flex; flex: none; justify-content: center; align-items: center; gap: 4px; height: 54px;
+  overflow: hidden; padding: 0; color: var(--ink); border: 1px dashed #66666d; background: transparent;
+  border-radius: 5px; font-size: .75rem; white-space: nowrap; }
+.canvas-add-variant:hover, .canvas-add-variant:focus-visible { background: #454549; border-color: #aaaab1; }
+.component-zoom-popover { padding: 4px 0; }
+.component-zoom-input { padding: 3px 7px 5px; }
+.component-zoom-input .canvas-measurement { width: 100%; }
+.component-zoom-popover .component-zoom-action {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 27px; padding: 4px 9px; text-align: left; color: var(--ink);
+}
+.component-zoom-popover kbd { color: var(--muted); font: inherit; font-size: .7rem; white-space: nowrap; }
+.component-zoom-popover [role=separator] { height: 1px; margin: 4px 0; background: var(--control-line); }
+.canvas-component-orientation { display: grid; gap: 7px; }
+.canvas-component-orientation > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 4px; background: var(--hover); }
+.canvas-component-orientation > div button { padding: 4px 7px; min-height: 27px; border-radius: 4px; }
+.canvas-component-orientation button[aria-pressed=true] { background: var(--field); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }

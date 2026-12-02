@@ -1,0 +1,10 @@
+.cms-bulk-actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px;
+  min-width: 0; margin-inline-start: auto;
+}
+.cms-bulk-actions > strong { margin-inline-end: 4px; color: var(--muted); font-size: .75rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.cms-bulk-actions .button { min-height: 25px; padding: 3px 7px; white-space: nowrap; }
+.cms-bulk-actions .button > svg { stroke-width: 1.6; }
+.cms-bulk-note { flex-basis: 100%; color: var(--muted); font-size: .75rem; text-align: end; }
+.cms-bulk-note.form-error { color: var(--danger); }
+.cms-bulk-menu { max-width: calc(100vw - 12px); overflow-y: auto; }

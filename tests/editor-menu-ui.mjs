@@ -1,0 +1,337 @@
+import assert from 'node:assert/strict';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { chromium } from 'playwright-core';
+import { Browser, edit, origin, register, requireLocalSmoke, runId } from './cloud-client.mjs';
+
+await requireLocalSmoke();
+const owner = new Browser(), site = randomUUID();
+await register(owner, 'menu-' + runId + '@example.test', randomBytes(24).toString('base64url'));
+await owner.request('/api/sites', { method: 'POST', status: 201, data: { id: site, workspaceId: owner.id, name: 'Estudio editorial' } });
+const layout = (id, name, path, headline) => ({ id, name, frames: [{ component: { type: 'wrapper',
+  formaPage: { id, name, path, seoTitle: '', description: '' }, components: [
+    { type: 'text', tagName: 'h2', name: 'Encabezado editorial', attributes: { id: 'headline-' + id }, classes: ['menu-demo'],
+      components: [{ type: 'textnode', content: headline }] },
+  ],
+} }] });
+const resources = { settings: { name: 'Estudio editorial', domain: '', hosting: 'static' }, pages: ['home', 'about'],
+  'page/home': layout('home', 'Inicio', '/', 'Bienvenida'), 'page/about': layout('about', 'Sobre Forma', '/sobre/', 'El estudio'),
+  'design/styles': [{ selectors: ['menu-demo'], style: { color: 'red' } }], collections: ['posts'],
+  'schema/posts': { id: 'posts', name: 'Notas', fields: [{ key: 'title', name: 'Título', type: 'text' }] },
+  'entries/posts': ['one'], 'entry/posts/one': { id: 'one', slug: 'primera', values: { title: 'Primera nota' } },
+};
+await owner.request('/api/sites/' + site + '/sync', { method: 'POST', data: { id: randomUUID(), edits: Object.entries(resources).map(([key, value]) => edit(key, 0, value)) } });
+
+const browser = await chromium.launch({ executablePath: process.env.FORMA_CHROME_PATH || undefined, headless: true });
+const button = (scope, name) => scope.getByRole('button', { name, exact: true });
+const outline = control => control.evaluate(el => getComputedStyle(el).outlineStyle);
+async function checkTooltipArrow(control, tooltip) {
+  await tooltip.waitFor();
+  const direction = await tooltip.getAttribute('data-side');
+  const [bounds, anchor] = await Promise.all([tooltip.boundingBox(), control.boundingBox()]);
+  assert.ok(direction === 'above' ? bounds.y + bounds.height < anchor.y : direction === 'below' && bounds.y > anchor.y + anchor.height);
+  const arrow = await tooltip.evaluate(el => {
+    const offset = parseFloat(getComputedStyle(el).getPropertyValue('--tooltip-arrow'));
+    return { offset, rotated: getComputedStyle(el, '::before').transform !== 'none' };
+  });
+  assert.ok(arrow.rotated && bounds.x + arrow.offset >= anchor.x && bounds.x + arrow.offset <= anchor.x + anchor.width);
+}
+try {
+  const context = await browser.newContext({ viewport: { width: 1360, height: 900 } });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+  await context.addCookies([...owner.cookies].filter(([, value]) => value).map(([name,value]) => ({ name, value, url: origin })));
+  const page = await context.newPage();
+  page.setDefaultTimeout(12_000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(origin + '/#/sitios/' + site + '/diseno');
+  const screens = process.env.FORMA_SMOKE_SCREENSHOTS === '1' ? await mkdtemp(join(tmpdir(), 'forma-editor-menu-')) : '';
+  const frame = page.frameLocator('iframe.gjs-frame:visible').first();
+  const headline = frame.locator('#headline-home');
+  const studioHeading = frame.locator('#headline-about');
+  await headline.waitFor();
+  const rail = page.getByRole('complementary', { name: 'Herramientas' });
+  const utilities = rail.getByRole('group', { name: 'Accesos del editor' });
+  const settingsButton = button(utilities, 'Configuración del proyecto');
+  await settingsButton.locator('svg.lucide-settings').waitFor();
+  await settingsButton.hover();
+  const settingsTip = page.getByRole('tooltip').filter({ hasText: 'Configuración del proyecto' });
+  await checkTooltipArrow(settingsButton, settingsTip);
+  assert.equal(await settingsButton.getAttribute('title'), null);
+  if (screens) await page.screenshot({ path: join(screens, 'tooltip-ajustes.png') });
+  const addElements = button(rail, 'Agregar elementos');
+  await addElements.click();
+  const drawer = page.locator('#left-drawer');
+  await button(drawer, 'Contenedor').hover();
+  const elementHelp = button(drawer, 'Ayuda sobre Contenedor');
+  await elementHelp.click();
+  const elementTip = page.getByRole('tooltip').filter({ hasText: 'Agrupa elementos para moverlos' });
+  await checkTooltipArrow(elementHelp, elementTip);
+  assert.equal(await elementHelp.getAttribute('aria-describedby'), await elementTip.getAttribute('id'));
+  if (screens) await page.screenshot({ path: join(screens, 'tooltip-agregar.png') });
+  await page.keyboard.press('Escape');
+  await elementTip.waitFor({ state: 'hidden' });
+  if (await addElements.getAttribute('aria-expanded') === 'true') await addElements.click();
+  const menuItem = (name, menu = 'Menú del sitio') => page.getByRole('menu', { name: menu, exact: true })
+    .getByRole('menuitem', { name, exact: true });
+  async function open(name) {
+    await button(page, 'Menú de Forma').click();
+    await menuItem(name).click();
+  }
+  await open('Copiar ID del sitio');
+  await page.waitForFunction(async id => await navigator.clipboard.readText() === id, site);
+  await headline.click();
+  const inspector = page.getByRole('complementary', { name: 'Inspector de propiedades' });
+  await button(inspector, 'Ajustes').click();
+  const text = inspector.getByRole('textbox', { name: 'Texto', exact: true });
+  await text.click();
+  assert.equal(await outline(text),'none','Clicking an editable inspector field must not draw a focus ring.');
+  assert(await headline.evaluate(el => el.classList.contains('gjs-selected')), 'The canvas keeps its design selection.');
+  assert.equal(await outline(headline),'solid','The selected canvas element still has its designer outline.');
+  await text.fill('Título revisado');
+  await text.press('Enter');
+  await headline.filter({ hasText: 'Título revisado' }).waitFor();
+  await open('Deshacer');
+  await headline.filter({ hasText: 'Bienvenida' }).waitFor();
+  await open('Rehacer');
+  await headline.filter({ hasText: 'Título revisado' }).waitFor();
+  await headline.click();
+  await page.keyboard.press((process.platform === 'darwin' ? 'Meta' : 'Control') + '+k');
+  const finder = page.getByRole('dialog', { name: 'Búsqueda rápida', exact: true });
+  const findInput = finder.getByRole('searchbox');
+  const findBorder = () => findInput.evaluate(el => getComputedStyle(el.closest('.search-field')).borderTopColor);
+  await findInput.and(page.locator(':focus')).waitFor();
+  const keyboardBorder = await findBorder();
+  await page.keyboard.press('Escape');
+  await finder.waitFor({state:'hidden'});
+  await button(utilities, 'Búsqueda rápida').click();
+  await findInput.and(page.locator(':focus')).waitFor();
+  assert.notEqual(await findBorder(),keyboardBorder,'An autofocus field follows how the dialog was opened.');
+  await finder.getByRole('searchbox').fill('sobre forma');
+  await finder.getByRole('searchbox').press('Enter');
+  await studioHeading.filter({ hasText: 'El estudio' }).waitFor();
+  await open('Vista previa de CSS');
+  const styles = page.getByRole('dialog', { name: 'Vista previa de CSS', exact: true });
+  assert.match(await styles.getByRole('textbox', { name: 'CSS generado' }).inputValue(), /\.menu-demo\s*\{/);
+  await button(styles, 'Copiar CSS').click();
+  await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes('.menu-demo'));
+  await button(styles, 'Cerrar diálogo').click();
+  await open('Atajos de teclado');
+  const shortcuts = page.getByRole('dialog', { name: 'Atajos de teclado', exact: true });
+  await shortcuts.getByText('Búsqueda rápida', { exact: true }).waitFor();
+  await button(shortcuts, 'Cerrar diálogo').click();
+  await open('Ayuda y comentarios');
+  const help = page.getByRole('dialog', { name: 'Ayuda y comentarios', exact: true });
+  await help.getByText('Documentación de Forma', { exact: true }).waitFor();
+  await button(help, 'Cerrar diálogo').click();
+  const railHelp = button(utilities, 'Ayuda y comentarios');
+  await railHelp.press('Enter');
+  await help.getByRole('link', {name:'Abrir la guía'}).waitFor();
+  await page.keyboard.press('Escape');
+  await railHelp.and(page.locator(':focus')).waitFor();
+
+  await page.emulateMedia({colorScheme:'dark'});
+  const theme = page.getByRole('dialog', { name: 'Personalizar tema' });
+  const general = theme.getByRole('group', { name: 'Tema general' });
+  const tones = theme.getByRole('group', { name: 'Estilo del tema oscuro' });
+  const radio = (group,name) => group.getByRole('radio', { name, exact:true });
+  const surface = () => theme.evaluate(el => getComputedStyle(el).backgroundColor);
+  const siteColor = await studioHeading.evaluate(el => getComputedStyle(el).color);
+  await button(page, 'Menú de Forma').click();
+  assert.equal(await menuItem('Tema').getAttribute('aria-haspopup'), 'dialog');
+  await menuItem('Tema').press('Enter');
+  assert(await radio(general,'Oscuro').isChecked());
+  const standard = await surface();
+  await radio(general,'Sistema').check();
+  await radio(tones,'Más claro').check();
+  const brighter = await surface();
+  await radio(tones,'Más oscuro').check();
+  assert.equal(new Set([standard, brighter, await surface()]).size,3);
+  await radio(tones,'Estándar').check();
+  if (screens) await theme.screenshot({path:join(screens,'tema-sistema.png'),animations:'disabled'});
+  await radio(tones,'Más oscuro').check();
+  await page.emulateMedia({colorScheme:'light'});
+  await page.locator('html[data-forma-theme="light"]').waitFor();
+  await tones.waitFor({state:'hidden'});
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.locator('html[data-forma-theme="dark"]').waitFor();
+  assert(await radio(tones,'Más oscuro').isChecked());
+  await radio(general,'Sistema').press('ArrowRight');
+  assert(await radio(general,'Claro').isChecked());
+  const choicePreview = theme.locator('.theme-choice:has(input:checked) > .theme-choice-preview').first();
+  assert.equal(await outline(choicePreview),'solid','Keyboard focus is visible on the radio preview.');
+  await radio(general,'Claro').click();
+  assert.equal(await outline(choicePreview),'none');
+  assert(await radio(general,'Claro').isChecked(),'Pointer selection keeps its checked state.');
+  await page.locator('html[data-forma-theme="light"]').waitFor();
+  await tones.waitFor({state:'hidden'});
+  assert.equal(await studioHeading.evaluate(el=>getComputedStyle(el).color),siteColor);
+  assert.equal(await theme.getByRole('combobox').count(),0);
+  assert.equal(await theme.getByText('Tema por área').count(),0);
+  if (screens) await theme.screenshot({path:join(screens,'tema-claro.png'),animations:'disabled'});
+  await page.setViewportSize({width:360,height:640});
+  assert(await theme.evaluate(el=>el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().bottom <= innerHeight));
+  if (screens) await theme.screenshot({path:join(screens,'tema-movil.png'),animations:'disabled'});
+  await page.setViewportSize({width:1360,height:900});
+  await page.keyboard.press('Escape');
+  await theme.waitFor({state:'hidden'});
+  assert(await button(page,'Menú de Forma').evaluate(el=>el === document.activeElement));
+  await page.reload();
+  await page.locator('html[data-forma-theme="light"]').waitFor();
+  await studioHeading.waitFor();
+  const dashboard=await context.newPage();
+  await dashboard.goto(origin+'/#/espacios/'+owner.id+'/sitios');
+  await dashboard.locator('html[data-forma-theme="light"]').waitFor();
+  const accountShell=dashboard.locator('.account-shell');
+  assert.equal(await accountShell.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(238, 242, 246)');
+  const siteSearch=dashboard.getByRole('searchbox',{name:'Buscar sitios'});
+  const searchSurface=()=>siteSearch.evaluate(el=>{
+    const css=getComputedStyle(el.closest('.site-search'));
+    return [css.borderTopColor,css.boxShadow];
+  });
+  const restingSurface=await searchSurface();
+  await siteSearch.click();
+  assert.deepEqual(await searchSurface(),restingSurface);
+  await siteSearch.press('Tab'); await dashboard.keyboard.press('Shift+Tab');
+  await siteSearch.and(dashboard.locator(':focus')).waitFor();
+  assert.notDeepEqual(await searchSurface(),restingSurface);
+  await siteSearch.click();
+  assert.deepEqual(await searchSurface(),restingSurface,'Clicking the same focused field clears its keyboard indicator.');
+  await button(dashboard,'Menú de cuenta').click();
+  await dashboard.getByRole('menuitem',{name:'Tema',exact:true}).click();
+  const dashboardTheme=dashboard.getByRole('dialog',{name:'Personalizar tema'});
+  assert(await radio(dashboardTheme,'Claro').isChecked());
+  assert.equal(await dashboardTheme.getByRole('group',{name:'Estilo del tema oscuro'}).count(),0);
+  await radio(dashboardTheme,'Oscuro').check();
+  await page.locator('html[data-forma-theme="dark"]').waitFor();
+  assert(await radio(dashboardTheme,'Más oscuro').isChecked());
+  await radio(dashboardTheme,'Claro').check();
+  await page.locator('html[data-forma-theme="light"]').waitFor();
+  await button(dashboardTheme,'Cerrar diálogo').click();
+  await dashboard.goto(origin+'/#/sitios/'+site+'/ajustes');
+  await dashboard.getByRole('navigation',{name:'Ajustes del sitio'}).waitFor();
+  assert.equal(await accountShell.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(238, 242, 246)');
+  await dashboard.close();
+  const stored=await context.storageState();
+  const loggedOut=await browser.newContext({storageState:{origins:stored.origins,cookies:[]},serviceWorkers:'block',hasTouch:true});
+  const signIn=await loggedOut.newPage();
+  await signIn.goto(origin+'/login');
+  await signIn.locator('.forma-login').waitFor();
+  assert.equal(await signIn.locator('html').getAttribute('data-forma-theme'),'light');
+  assert.equal(await signIn.locator('.forma-login').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(238, 242, 246)');
+  const email = signIn.getByRole('textbox',{name:'Correo electrónico'}), password = signIn.locator('input[type=password]');
+  await email.tap(); await email.pressSequentially('test');
+  assert.equal(await outline(email),'none','Typing in a tapped field must not turn on keyboard navigation.');
+  await email.press('Tab'); await password.and(signIn.locator(':focus')).waitFor();
+  assert.equal(await outline(password),'solid');
+  await password.press('Shift+Tab');
+  assert.equal(await outline(email),'solid');
+  await email.tap();
+  assert.equal(await outline(email),'none');
+  await loggedOut.close();
+  const legacy=await browser.newContext({colorScheme:'light',storageState:{
+    cookies:stored.cookies,origins:[{origin,localStorage:[{name:'forma.editor.theme:'+owner.id,value:'system'}]}],
+  }});
+  const migrated=await legacy.newPage();
+  await migrated.goto(origin+'/#/espacios/'+owner.id+'/sitios');
+  await button(migrated,'Menú de cuenta').click();
+  await migrated.getByRole('menuitem',{name:'Tema',exact:true}).click();
+  const migratedTheme=migrated.getByRole('dialog',{name:'Personalizar tema'});
+  assert(await radio(migratedTheme,'Sistema').isChecked());
+  assert.equal(await migratedTheme.getByRole('group',{name:'Estilo del tema oscuro'}).count(),0);
+  await legacy.close();
+  const contrast = tab => tab.evaluate(element => {
+    function luminance(rgb) {
+      return rgb.match(/\d+/g).slice(0,3).map(Number).map(channel => {
+        const value = channel / 255;
+        return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+      }).reduce((sum, value, index) => sum + value * [.2126,.7152,.0722][index], 0);
+    }
+    const text = luminance(getComputedStyle(element).color);
+    const surface = luminance(getComputedStyle(element.closest('.inspector')).backgroundColor);
+    return (Math.max(text, surface) + .05) / (Math.min(text, surface) + .05);
+  });
+  assert(await contrast(inspector.locator('.panel-tabs button.active')) >= 4.5);
+  await button(inspector, 'Interacciones').hover();
+  assert(await contrast(button(inspector, 'Interacciones')) >= 4.5);
+  await page.getByRole('button', { name: /^Ajustes del lienzo, / }).click();
+  const canvasSettings = page.getByRole('dialog', { name: 'Ajustes del lienzo', exact: true });
+  const widthInput = canvasSettings.getByRole('spinbutton',{name:'Ancho del lienzo'});
+  const scaleInput = canvasSettings.getByRole('spinbutton',{name:'Escala del lienzo'});
+  const measurementShadow = input => input.evaluate(el => getComputedStyle(el.closest('.canvas-measurement')).boxShadow);
+  await widthInput.click();
+  assert.equal(await measurementShadow(widthInput),'none');
+  await widthInput.press('Tab');
+  await scaleInput.and(page.locator(':focus')).waitFor();
+  assert.notEqual(await measurementShadow(scaleInput),'none');
+  await scaleInput.click();
+  assert.equal(await measurementShadow(scaleInput),'none');
+  await canvasSettings.getByRole('combobox', { name: 'Guía del lienzo', exact: true }).selectOption('filled');
+  assert(await canvasSettings.evaluate(panel => panel.scrollHeight <= panel.clientHeight + 1));
+  await button(canvasSettings, 'Cerrar ajustes del lienzo').click();
+  if (screens) {
+    await button(page, 'Menú de Forma').click();
+    await page.screenshot({ path: join(screens, 'menu-claro.png'), animations: 'disabled' });
+    await page.keyboard.press('Escape');
+  }
+
+  await open('Vista previa por rol');
+  await menuItem('Marketing', 'Vista previa por rol').click();
+  await page.getByRole('heading', { name: 'Páginas', exact: true }).waitFor();
+  await button(page, 'Nueva página').waitFor();
+  assert(await button(page, 'Nueva página').isDisabled());
+  const endpoint = '/api/sites/' + site + '/sync?since=0';
+  const documentRows = data => data.rows.filter(row => /^(?:page|entry|comment|thread|message)\//.test(row.key));
+  const beforePreview = documentRows(await owner.json(endpoint));
+  await button(page, 'Volver a mi rol').click();
+  await studioHeading.waitFor();
+  await open('Vista previa por rol');
+  await menuItem('Editor de contenido', 'Vista previa por rol').click();
+  await button(page, 'Nuevo registro').waitFor();
+  assert.equal(await page.locator('.cms-workspace:visible').evaluate(el => getComputedStyle(el).backgroundColor),'rgb(248, 250, 252)');
+  assert(await button(page, 'Nuevo registro').isDisabled());
+  await button(page, 'Primera nota').click();
+  assert.equal(await page.getByRole('textbox', { name: 'Título', exact: true }).getAttribute('readonly'), '');
+  await button(page, 'Volver a mi rol').click();
+  await studioHeading.waitFor();
+  await open('Vista previa por rol');
+  await menuItem('Revisor', 'Vista previa por rol').click();
+  await button(page, 'Nuevo comentario').waitFor();
+  await open('Tema');
+  assert(await radio(general,'Claro').isChecked());
+  assert.equal(await tones.count(),0);
+  await button(theme,'Cerrar diálogo').click();
+  assert(!await button(page, 'Nuevo comentario').isDisabled());
+  await button(page, 'Nuevo comentario').click();
+  await page.getByRole('textbox', { name: 'Escribir un comentario' }).fill('Comentario de la simulación');
+  await button(page, 'Comentar').click();
+  const conversation = page.locator('.review-conversation');
+  await conversation.getByText('Comentario de la simulación', { exact: true }).waitFor();
+  await page.getByRole('textbox', { name: 'Escribir una respuesta' }).fill('Respuesta de prueba');
+  await button(page, 'Responder').click();
+  await conversation.getByText('Respuesta de prueba', { exact: true }).waitFor();
+  await button(page, 'Volver a mi rol').click();
+  await studioHeading.waitFor();
+  await open('Vista previa por rol');
+  await menuItem('Revisor', 'Vista previa por rol').click();
+  await button(page, 'Nuevo comentario').waitFor();
+  await page.getByText('Comentario de la simulación', { exact: true }).waitFor({ state: 'hidden' });
+  await button(page, 'Volver a mi rol').click();
+  await studioHeading.waitFor();
+  assert.deepEqual(documentRows(await owner.json(endpoint)), beforePreview);
+  await page.setViewportSize({width:844,height:390});
+  assert(await utilities.evaluate(group => {
+    const topTools = group.previousElementSibling.getBoundingClientRect();
+    const bounds = group.getBoundingClientRect();
+    return topTools.bottom <= bounds.top && bounds.bottom <= window.innerHeight;
+  }), 'The rail utilities stay visible below the scrollable tools on short screens.');
+  if (screens) await utilities.screenshot({path:join(screens,'accesos-del-editor.png'),animations:'disabled'});
+  await settingsButton.click();
+  await page.getByRole('navigation', {name:'Ajustes del sitio'}).waitFor();
+  assert.equal(new URL(page.url()).hash, '#/sitios/'+site+'/ajustes');
+  assert.deepEqual(errors, []);
+  console.log('Verified editor menu commands, keyboard search, clipboard, theme persistence and temporary reviewer comments.');
+  if (screens) console.log('Local screenshots: ' + screens);
+} finally { await browser.close(); }

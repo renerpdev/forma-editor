@@ -1,0 +1,35 @@
+# Dependencias y archivos generados
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Estado local de Cloudflare y Vercel
+.wrangler/
+.vercel/
+/.openai/hosting.json
+/.impeccable/hook.cache.json
+*.sqlite
+*.sqlite-*
+
+# Variables de entorno y credenciales locales
+*.local
+.dev.vars*
+!.dev.vars.*.example
+.env
+.env.*
+!.env.example
+secrets.json
+*-secrets.json
+*.secrets.json
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Archivos del sistema
+.DS_Store

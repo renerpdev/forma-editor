@@ -1,0 +1,94 @@
+.layout-section { container: forma-layout / inline-size; }
+.layout-section > .style-fields { --layout-label-width: 60px; }
+.layout-section :is(.control-row, .style-fields > .field), .inline-offset > .field {
+  grid-template-columns: minmax(0, 1fr) min(var(--style-control-max), calc(100% - var(--layout-label-width) - 4px));
+}
+.layout-display .style-options button { flex: 1 1 auto; white-space: nowrap; }
+.layout-display .style-options button:disabled { color: var(--muted); background: transparent; box-shadow: none; }
+.display-menu-trigger {
+  display: inline-flex; flex: 0 0 17px; align-items: center; justify-content: center; gap: 2px; min-width: 0;
+  padding: 0 2px; border: 0; border-radius: 2px; background: transparent; color: var(--muted); font-size: .75rem;
+}
+.display-menu-trigger.has-value { flex: 0 1 auto; max-width: 46%; padding-inline: 4px 2px; }
+.display-menu-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.display-menu-trigger svg { flex: none; }
+.display-menu-trigger.selected { background: var(--field); color: var(--ink); box-shadow: inset 0 0 0 1px var(--control-line); }
+.display-menu-trigger:hover, .display-menu-trigger[aria-expanded=true] { color: var(--ink); background: var(--hover); }
+.inline-alignment > .layout-property-label { white-space: nowrap; }
+.inline-offset > .field { display: grid; align-items: center; }
+.layout-support-note { color: var(--muted); font-size: .72rem; line-height: 1.4; }
+.layout-item-controls .field-label { overflow-wrap: normal; }
+.flex-layout-controls { display: grid; gap: 7px; min-width: 0; }
+.flex-direction-strip .style-options { gap: 1px; }
+.flex-direction-row > span { white-space: nowrap; }
+.flex-direction-strip .style-options button[aria-pressed=true] {
+  color: var(--accent-text); background: var(--accent-light); box-shadow: none;
+}
+.flex-direction-more {
+  display: grid; place-items: center; flex: 0 0 23px; padding: 0; border: 0;
+  border-inline-start: 1px solid var(--control-line); background: transparent; color: var(--muted);
+}
+.flex-direction-more:hover, .flex-direction-more[aria-expanded=true] { color: var(--ink); background: var(--hover); }
+.flex-alignment-controls { display: grid; grid-template-columns: min(57px, 37%) minmax(0, 1fr); align-items: center; gap: 7px; min-width: 0; }
+.flex-axis-fields { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px; align-items: center; min-width: 0; }
+.flex-axis-label { font-size: .7rem; font-weight: 550; line-height: 1; color: var(--muted); }
+.flex-axis-trigger { text-align: start; width: 100%; font-size: .75rem; }
+.flex-axis-trigger > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flex-alignment-pad {
+  position: relative; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); aspect-ratio: 1;
+  border: 1px solid var(--control-line); border-radius: var(--radius); background-color: var(--field);
+  background-image: radial-gradient(circle at center, var(--quiet) .7px, transparent 1px);
+  background-size: calc(100% / 3) calc(100% / 3);
+}
+.flex-alignment-pad > button {
+  z-index: 1; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 2px; background: transparent;
+}
+.flex-alignment-pad > button:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+:where(:root[data-keyboard-focus]) .flex-alignment-pad > button:focus-visible { outline-offset: -2px; }
+.flex-alignment-sample {
+  position: absolute; inset: 5px; display: flex; gap: 2px; pointer-events: none;
+}
+.flex-alignment-sample i { flex: 0 0 4px; border-radius: 1px; background: var(--accent-text); }
+.flex-alignment-sample[data-main=x] i { min-height: 7px; }
+.flex-alignment-sample[data-main=x] i:nth-child(2) { min-height: 12px; }
+.flex-alignment-sample[data-main=x] i:nth-child(3) { min-height: 9px; }
+.flex-alignment-sample[data-main=y] i { min-width: 7px; }
+.flex-alignment-sample[data-main=y] i:nth-child(2) { min-width: 12px; }
+.flex-alignment-sample[data-main=y] i:nth-child(3) { min-width: 9px; }
+.flex-layout-menu:popover-open { display: flex; flex-direction: column; overflow: hidden; }
+.flex-menu-options { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.flex-menu-group { padding: 4px; }
+.flex-menu-group + .flex-menu-group, .flex-menu-help { border-top: 1px solid var(--line); }
+.flex-menu-heading { padding: 5px 6px 3px; font-size: .7rem; font-weight: 650; color: var(--muted); }
+.flex-menu-group > button {
+  width: 100%; display: flex; gap: 9px; align-items: center; min-height: 26px; padding: 4px 7px; border-radius: 3px;
+  text-align: start; font-size: .75rem;
+}
+.flex-menu-group > button > svg { color: var(--muted); }
+.flex-menu-group > button[aria-checked=true] { color: var(--accent-text); }
+.flex-menu-group > button .flex-check { margin-inline-start: auto; color: currentColor; }
+.layout-menu-compact .flex-menu-group { padding: 3px 0; }
+.layout-menu-compact .flex-menu-group > button {
+  display: grid; grid-template-columns: 12px 15px minmax(0, 1fr); gap: 5px; padding: 4px 7px; min-height: 25px;
+  border-radius: 0; color: var(--ink);
+}
+.layout-menu-compact .flex-menu-group > button > :is(svg, span) { grid-row: 1; }
+.layout-menu-compact .flex-menu-group > button > svg { grid-column: 2; }
+.layout-menu-compact .flex-menu-group > button > span { grid-column: 3; overflow-wrap: anywhere; }
+.layout-menu-compact .flex-menu-group > button > .flex-check { grid-column: 1; margin: 0; }
+.layout-menu-compact .flex-menu-group > button:disabled { color: var(--muted); opacity: .55; background: transparent; cursor: default; }
+.layout-menu-compact .flex-menu-group > .layout-menu-disclosure { display: flex; justify-content: space-between; color: var(--muted); }
+.layout-menu-disclosure[aria-expanded=false] > svg { transform: rotate(-90deg); }
+.flex-menu-help {
+  flex: none; padding: 7px 10px; background: var(--panel); color: var(--muted); font-size: .7rem; line-height: 1.4; white-space: pre-line;
+}
+@container forma-layout (max-width: 246px) {
+  .layout-section > .style-fields { --layout-label-width: 55px; }
+  .layout-display .style-options button { padding-inline: 2px; font-size: .72rem; }
+  .flex-alignment-controls { grid-template-columns: min(53px, 35%) minmax(0, 1fr); gap: 5px; }
+  .flex-axis-trigger { --select-end: 17px; --select-arrow-inset: 5px; }
+}
+@media (forced-colors: active) {
+  .flex-alignment-sample i { forced-color-adjust: none; background: Highlight; }
+  .flex-alignment-pad > button:hover { outline: 1px solid Highlight; }
+}

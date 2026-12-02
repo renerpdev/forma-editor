@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice">
+  <rect width="420" height="420" fill="#000"/>
+  <path fill="#3e3e3e" d="M0 0H330L259 197.5Q257 203.5 250.5 201.5L0 109.5Z"/>
+  <path fill="#555" d="M357 0H420V274.5L286 219.5Q279.5 217 281.5 211Z"/>
+  <path fill="#5e5e5e" d="M0 139L237.5 229.5Q244.5 232 241 239.5L157 420H0Z"/>
+  <path fill="#4a4a4a" d="M187.5 420L264 251.5Q267 244 274 247.5L420 307V420Z"/>
+</svg>
